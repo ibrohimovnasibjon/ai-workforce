@@ -1,69 +1,21 @@
-import Image from "next/image";
-
+import Link from "next/link";
+import HeroPreview from "../components/HeroPreview";
+import { Button, Card } from "../components/ui";
+const features = [["Lead capture","Reply to website, email and WhatsApp enquiries as they arrive."],["Qualification","Ask about needs, budget and timing, then score each prospect."],["Follow-ups","Keep in touch with prospects who go quiet."],["Booking","Offer open times and put meetings on the calendar."]];
+const steps = [["Describe your business","Add your services, prices and the questions that matter."],["Choose your channels","Decide where your agents should answer."],["Meet qualified prospects","Review conversations and join the meetings booked."]];
+const benefits = [["Answer after hours","Prospects get a reply when your team is offline."],["Spend time on good leads","Scores show who to call first."],["See every conversation","Your team can read what was said and follow up."]];
+const plans = [["Starter","$49","1 agent, 250 leads a month"],["Growth","$149","4 agents, 2,000 leads a month"],["Scale","$399","Unlimited agents, 10,000 leads a month"]];
+const faqs = [["Is this a live product?","This is a demo with sample data. No messages are sent and no payments are taken."],["Which channels are planned?","Website chat, email and WhatsApp."],["Can a person take over?","Human handover is part of the product design and is not connected in this demo."]];
+const H = ({ children }: { children: string }) => <h2 className="mb-8 text-3xl font-semibold tracking-tight">{children}</h2>;
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+  const wrap = "mx-auto max-w-6xl px-5";
+  return <><header className="border-b border-line"><nav aria-label="Main" className={`${wrap} flex flex-wrap items-center justify-between gap-3 py-4`}><Link href="/" className="font-bold">AI Workforce</Link><div className="order-last flex w-full justify-between gap-6 text-sm text-mute sm:order-none sm:w-auto">{[["Features","#features"],["How it works","#how"],["Pricing","#pricing"],["FAQ","#faq"]].map(([l, h]) => <a key={h} href={h} className="hover:text-white">{l}</a>)}</div><Button href="/dashboard">Start Free</Button></nav></header>
+  <main className={wrap}>
+    <section className="grid items-center gap-12 py-20 lg:grid-cols-2"><div><h1 className="text-5xl font-semibold leading-[1.05] tracking-tight md:text-6xl">Your AI Workforce. Working Around the Clock.</h1><p className="my-6 max-w-lg text-lg text-mute">Turn conversations into customers with intelligent AI sales agents that qualify leads, automate follow-ups, and book meetings for your business.</p><div className="flex flex-wrap gap-3"><Button href="/dashboard">Start Free</Button><Button ghost href="/dashboard/agents">Explore Platform</Button></div><p className="mt-6 text-sm text-mint">Intelligent Work. Real Results.</p></div><HeroPreview /></section>
+    <section id="features" className="py-16"><H>Features</H><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{features.map(([t, d]) => <Card key={t} title={t}><p className="text-mute">{d}</p></Card>)}</div></section>
+    <section id="how" className="py-16"><H>How it works</H><ol className="grid list-inside list-decimal gap-8 md:grid-cols-3">{steps.map(([t, d]) => <li key={t} className="border-t border-brand pt-4 font-semibold">{t}<p className="mt-2 font-normal text-mute">{d}</p></li>)}</ol></section>
+    <section className="py-16"><H>Benefits</H><dl className="divide-y divide-line">{benefits.map(([t, d]) => <div key={t} className="grid gap-2 py-5 md:grid-cols-2"><dt className="text-xl">{t}</dt><dd className="text-mute">{d}</dd></div>)}</dl></section>
+    <section id="pricing" className="py-16"><H>Pricing</H><div className="grid gap-4 md:grid-cols-3">{plans.map(([n, p, d]) => <Card key={n} title={n} className={n === "Growth" ? "!border-brand" : ""}><p className="text-4xl font-semibold">{p}<span className="text-base text-mute"> /month</span></p><p className="my-4 text-mute">{d}</p><Button href="/dashboard" ghost={n !== "Growth"}>Try the {n} demo</Button></Card>)}</div></section>
+    <section id="faq" className="max-w-2xl py-16"><H>Questions</H>{faqs.map(([q, a]) => <details key={q} className="border-b border-line py-4"><summary className="cursor-pointer font-medium">{q}</summary><p className="mt-2 text-mute">{a}</p></details>)}</section>
+  </main><footer className={`${wrap} flex flex-wrap justify-between gap-3 border-t border-line py-8 text-sm text-mute`}><span>© 2026 AI Workforce</span><Link href="/dashboard">Open the demo dashboard</Link></footer></>;
 }
